@@ -1,0 +1,28 @@
+<div class="bill-container">
+  <h2>Billing System</h2>
+
+  <form [formGroup]="billForm" (ngSubmit)="onSubmit()">
+    <label>Customer Name:</label>
+    <input type="text" formControlName="customerName" />
+
+    <label>Date:</label>
+    <input type="date" formControlName="date" />
+
+    <h3>Items</h3>
+    <div formArrayName="items">
+      <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="item-row">
+        <input type="text" placeholder="Product" formControlName="product" />
+        <input type="number" placeholder="Price" formControlName="price" />
+        <input type="number" placeholder="Qty" formControlName="quantity" />
+        <button type="button" (click)="removeItem(i)">Remove</button>
+      </div>
+    </div>
+
+    <button type="button" (click)="addItem()">+ Add Item</button>
+
+    <h3>Total: {{ getTotal() }}</h3>
+
+   <button type="button" (click)="generatePDF()">Download PDF</button>
+
+  </form>
+</div>
